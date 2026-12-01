@@ -49,7 +49,7 @@ pyproject.toml  name=rigyd, zero deps, [mujoco] extra, scripts rigyd=rigyd.cli:m
 - **C1** CLI core: login/whoami/pricing/jobs/download (0-credit) — verify vs job `e8rflpin2iq1vfuov7f2lkeh`
 - **C2** convert/simulate
 - **C3** packaging (`pip install .` → `rigyd --help`; `[mujoco]` extra)
-- **C4** release: push `ARTLabs-Engineering/rigyd-python`, publish `rigyd` to PyPI, tag v1.0.0; later delete `rigyd-mujoco` repo + yank PyPI 1.0.0
+- **C4** release: push `rigyd/rigyd-cli`, publish `rigyd` to PyPI, tag v1.0.0; later delete `rigyd-mujoco` repo + yank PyPI 1.0.0
 
 ## Verification
 

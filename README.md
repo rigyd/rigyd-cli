@@ -85,7 +85,7 @@ model = rigyd.load_model(file="chair.glb")  # -> mujoco.MjModel, ready to mj_ste
 
 ## Loading into a live simulator
 
-- **NVIDIA Isaac Sim** — use the [Rigyd SimReady Importer extension](https://github.com/ARTLabs-Engineering/rigyd-isaac-sim)
+- **NVIDIA Isaac Sim** — use the [Rigyd SimReady Importer extension](https://github.com/rigyd/rigyd-isaac-sim)
   (Omniverse Community Registry: `rigyd.simready`) to generate and load assets
   onto the stage without leaving the app. This CLI produces the same USD files
   for offline/scripted pipelines.
