@@ -17,7 +17,7 @@ rigyd compose "compact desktop stapler" \
   --task "press the upper arm to staple paper" \
   --asset-class articulated --export all
 
-rigyd convert chair.glb --tris 50000 --export all
+rigyd convert chair.glb --export all
 
 rigyd compositions list
 rigyd compositions get <composition_id>

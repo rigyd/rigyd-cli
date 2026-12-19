@@ -20,7 +20,7 @@
 
 Command line (installed as `rigyd`):
     rigyd login
-    rigyd convert chair.glb --tris 50000 --export all
+    rigyd convert chair.glb --export all
 """
 
 from __future__ import annotations
@@ -63,11 +63,10 @@ def _client() -> RigydClient:
     return client
 
 
-def convert(*, file: str,
-            target_triangle_count: Optional[int] = None) -> Job:
+def convert(*, file: str) -> Job:
     """Start a 3D-file conversion and return a Job."""
     client = _client()
-    data = client.create_from_file(file, target_triangle_count)
+    data = client.create_from_file(file)
     return Job(client, data)
 
 
@@ -96,11 +95,10 @@ def compose(*, prompt: str, robot_task: str,
 
 
 def load_model(*, file: str,
-               target_triangle_count: Optional[int] = None,
                on_progress: Optional[Callable[[Job], None]] = None,
                dest: Optional[str] = None):
     """Convert, wait, and return a ready ``mujoco.MjModel`` (needs rigyd[mujoco])."""
-    job = convert(file=file, target_triangle_count=target_triangle_count)
+    job = convert(file=file)
     job.wait(on_progress=on_progress)
     return job.load(dest=dest)
 

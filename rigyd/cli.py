@@ -222,7 +222,7 @@ def cmd_convert(args) -> int:
     client = _client(args)
     return _submit_and_run(
         args, f"converting {os.path.basename(args.file)}", client,
-        lambda: client.create_from_file(args.file, args.tris))
+        lambda: client.create_from_file(args.file))
 
 
 def cmd_jobs_list(args) -> int:
@@ -431,8 +431,6 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("convert", help="3D file -> SimReady asset (free)")
     p.add_argument("file", help=".glb/.gltf/.fbx/.obj/.stl/.ply/.usd*")
-    p.add_argument("--tris", type=int, metavar="N",
-                   help="optimize to a target triangle count (1000-1000000)")
     _add_common(p, export=True)
     p.set_defaults(fn=cmd_convert)
 

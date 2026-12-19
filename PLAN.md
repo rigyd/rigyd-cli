@@ -14,7 +14,7 @@ copy since Kit can't pip-install, but mirrors this core).
 
 ```
 rigyd login | whoami | pricing
-rigyd convert chair.glb [--tris 50000] [--export ...] [-o DIR]
+rigyd convert chair.glb [--export ...] [-o DIR]
 rigyd jobs list [--limit N] | rigyd jobs get <id>
 rigyd download <id> [--export ...]      # 0 credits
 rigyd simulate <id> [--scene demo|drop] # 0 credits
