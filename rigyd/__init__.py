@@ -29,7 +29,7 @@ from typing import Callable, Optional
 
 from . import config as _config
 from ._version import __version__
-from .client import DEFAULT_CLIENT_TAG, RigydClient, ignore_triangle_count
+from .client import DEFAULT_CLIENT_TAG, RigydClient, refuse_triangle_count
 from .composition import Composition
 from .errors import RigydError
 from .job import Job
@@ -66,8 +66,8 @@ def _client() -> RigydClient:
 def convert(*, file: str, target_triangle_count: Optional[int] = None) -> Job:
     """Start a 3D-file conversion and return a Job.
 
-    ``target_triangle_count`` is ignored: Rigyd no longer reduces meshes."""
-    ignore_triangle_count(target_triangle_count)
+    ``target_triangle_count`` was removed: anything but ``None`` is an error."""
+    refuse_triangle_count(target_triangle_count)
     client = _client()
     data = client.create_from_file(file)
     return Job(client, data)
@@ -102,7 +102,7 @@ def load_model(*, file: str,
                on_progress: Optional[Callable[[Job], None]] = None,
                dest: Optional[str] = None):
     """Convert, wait, and return a ready ``mujoco.MjModel`` (needs rigyd[mujoco])."""
-    ignore_triangle_count(target_triangle_count)
+    refuse_triangle_count(target_triangle_count)
     job = convert(file=file)
     job.wait(on_progress=on_progress)
     return job.load(dest=dest)
