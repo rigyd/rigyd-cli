@@ -1,6 +1,6 @@
 [project]
 name = "rigyd"
-version = "1.1.1"
+version = "1.2.0"
 description = "Compose or convert physics-enabled SimReady simulation assets (USD / MJCF) with Rigyd — SDK + CLI."
 authors = [{ name = "Rigyd", email = "hello@rigyd.com" }]
 readme = "README.md"
